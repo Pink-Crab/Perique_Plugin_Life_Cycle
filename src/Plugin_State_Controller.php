@@ -110,15 +110,15 @@ class Plugin_State_Controller {
 		if ( $this->has_events_for_state( Uninstall::class ) ) {
 			$callback = $this->uninstall();
 
-			// Register the callback so itsits included (but wont run due to serialization issues).
+			// Marks the plugin as uninstallable. WP loads this value before the plugin, so it can not be an object.
 			register_activation_hook(
 				$file,
-				static function () use ( $file, $callback ): void {
-					register_uninstall_hook( $file, $callback );
+				static function () use ( $file ): void {
+					register_uninstall_hook( $file, '__return_null' );
 				}
 			);
 
-			// Manually re-add the uninstall hook.
+			// Runs the uninstall events.
 			add_action( 'uninstall_' . plugin_basename( $file ), $callback );
 		}
 

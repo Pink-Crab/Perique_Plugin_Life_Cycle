@@ -108,7 +108,7 @@ class Test_Use_Plugin_State_Controller extends WP_UnitTestCase {
 		$this->assertTrue( has_action( 'deactivate_' . $this->get_plugin_base_file() ) );
 	}
 
-	/** @testdox It should be possible to create uninstall hooks which are added using a custom class based closure (for serialisation) */
+	/** @testdox It should be possible to create uninstall hooks, with only a function name being saved in the uninstall_plugins option */
 	public function test_can_register_uninstall_hook(): void {
 		self::$app_instance
 			->module(
@@ -124,11 +124,12 @@ class Test_Use_Plugin_State_Controller extends WP_UnitTestCase {
 		$plugins = \get_option( 'uninstall_plugins' );
 
 		$this->assertArrayHasKey( $this->get_plugin_base_file(), $plugins );
-		$this->assertInstanceOf( State_Change_Queue::class, $plugins[ $this->get_plugin_base_file() ] );
+		$this->assertSame( '__return_null', $plugins[ $this->get_plugin_base_file() ] );
 
-		// Execute callback.
-		$callback = $plugins[ $this->get_plugin_base_file() ];
-		$callback();
+		// Run the uninstall as WP does, with the saved callback added to the hook.
+		\add_action( 'uninstall_' . $this->get_plugin_base_file(), $plugins[ $this->get_plugin_base_file() ] );
+		\do_action( 'uninstall_' . $this->get_plugin_base_file() );
+		\remove_action( 'uninstall_' . $this->get_plugin_base_file(), $plugins[ $this->get_plugin_base_file() ] );
 
 		$this->assertCount( 1, Uninstall_Log_Calls::$calls );
 
