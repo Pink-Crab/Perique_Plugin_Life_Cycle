@@ -8,20 +8,19 @@ A module for the PinkCrab Perique Framework which makes it easy to add subscribe
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Perique_Plugin_Life_Cycle?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Perique_Plugin_Life_Cycle)
 
-[![WordPress 6.6 Test Suite [PHP7.4-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_6.yaml)
-[![WordPress 6.7 Test Suite [PHP7.4-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_7.yaml)
-[![WordPress 6.8 Test Suite [PHP7.4-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_8.yaml)
-[![WordPress 6.9 Test Suite [PHP7.4-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_9.yaml)
+[![WordPress 6.9 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_9.yaml)
+[![WordPress 7.0 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_0.yaml)
+[![WordPress 7.1 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_1.yaml)
+[![WordPress 7.2 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_2.yaml)
 
 [![codecov](https://codecov.io/gh/Pink-Crab/Perique_Plugin_Life_Cycle/branch/master/graph/badge.svg?token=Xucv38xrsa)](https://codecov.io/gh/Pink-Crab/Perique_Plugin_Life_Cycle)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique_Plugin_Life_Cycle/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique_Plugin_Life_Cycle/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/27aa086ac22f0996516a/maintainability)](https://codeclimate.com/github/Pink-Crab/Perique_Plugin_Life_Cycle/maintainability)
 
 
 > Requires
 > [Perique Plugin Framework 2.1.*](https://perique.info)
-> Wordpress 6.6+ (tested from WP6.6 to WP6.9)
-> PHP 7.4+ (tested from PHP7.4 to PHP8.4)
+> WordPress 6.6+ (tested from WP6.9 to WP7.2)
+> PHP 8.2+ (tested from PHP8.2 to PHP8.4)
 
 ****
 
@@ -189,6 +188,7 @@ add_action(
 
 
 ## Change Log ##
+* 2.1.1 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2. Fixed a fatal error when uninstalling a plugin with Uninstall events, caused by an object being saved in the `uninstall_plugins` option.
 * 2.1.0 - Updated for Perique V2.1 and added some additional filters to allow for extending the module.
 * 2.0.1 - Reintroduced the getting the base path from the plugin file, if not defined (thanks @hibernius) and updated dev dependencies.
 * 2.0.0 - Updated for Perique V2 and implements the new Module system.

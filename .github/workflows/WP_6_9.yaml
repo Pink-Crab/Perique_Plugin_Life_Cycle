@@ -1,4 +1,4 @@
-name: WP 6.9 [PHP8.0-8.4] Tests
+name: WP 6.9 [PHP8.2-8.4] Tests
 
 on:
   push:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         operating-system: [ubuntu-latest]
-        php-versions: ['8.0', '8.1', '8.2', '8.3', '8.4']
+        php-versions: ['8.2', '8.3', '8.4']
         mysql-versions: ['mysql:5.7']
     runs-on: ${{ matrix.operating-system }}
     services:
@@ -63,6 +63,3 @@ jobs:
         env:
           environment_github: true
         run: composer all
-
-      - name: Codecov
-        run: bash <(curl -s https://codecov.io/bash) -t ${{ secrets.CODECOV_PLUGIN_LIFECYCLE }}
